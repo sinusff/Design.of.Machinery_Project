@@ -104,34 +104,36 @@ ax.add_patch(Arc(O4, 0.16, 0.16, angle=0, theta1=0, theta2=np.rad2deg(t4),
                  color="#2e7d32", lw=1.5, zorder=5))
 ax.text(O4[0] + 0.088, 0.072, r"$\theta_4$", fontsize=11, color="#2e7d32", fontweight="bold")
 
-# Input rotation arrow omega_2 (CCW around O2)
+# Input rotation arrow omega_2 (CCW around O2, shifted cleanly clear)
 w_arrow = FancyArrowPatch(
-    (-0.045, 0.072), (-0.078, -0.028),
+    (-0.056, 0.068), (-0.086, -0.026),
     connectionstyle="arc3,rad=0.32",
     arrowstyle="-|>", mutation_scale=13, lw=2.0, color="#c62828", zorder=6
 )
 ax.add_patch(w_arrow)
-ax.text(-0.135, 0.032, r"$\omega_2$", fontsize=11.5, color="#c62828", fontweight="bold")
+ax.text(-0.145, 0.028, r"$\omega_2$", fontsize=11.5, color="#c62828", fontweight="bold")
 
-# Point & Link labels
-ax.text(O2[0] - 0.055, -0.095, r"$O_2$ (Motor)", fontsize=10, fontweight="bold", ha="center")
-ax.text(O4[0] + 0.005, -0.095, r"$O_4$", fontsize=10, fontweight="bold", ha="center")
+# Point & Link labels (all polished, zero overlap)
+ax.text(O2[0], -0.095, r"$O_2$ (Motor)", fontsize=10, fontweight="bold", ha="center")
+ax.text(O4[0], -0.095, r"$O_4$", fontsize=10, fontweight="bold", ha="center")
 ax.text(A[0] - 0.032, A[1] + 0.026, "A", fontsize=11, fontweight="bold")
 ax.text(B[0] + 0.022, B[1] + 0.015, "B", fontsize=11, fontweight="bold")
 ax.text(P[0], P[1] + 0.042, "P (Saddle Seat)", fontsize=10, fontweight="bold",
         color="#6a1b9a", ha="center")
 
 ax.text(0.30, -0.036, r"Link 1 ($r_1$, Ground)", fontsize=9.8, ha="center", color="#424242")
-ax.text(0.002, 0.058, r"Link 2 ($r_2$)", fontsize=9.2, color="#c62828", ha="right")
-ax.text(0.34, 0.165, r"Link 3 ($r_3$, Coupler)", fontsize=9.8, color="#1565c0", ha="center",
+ax.annotate(r"Link 2 ($r_2$)", xy=(0.024, 0.044), xytext=(-0.105, 0.145),
+            fontsize=9.5, color="#c62828", fontweight="bold", ha="center",
+            arrowprops=dict(arrowstyle="->", color="#c62828", lw=1.2))
+ax.text(0.335, 0.188, r"Link 3 ($r_3$, Coupler)", fontsize=9.8, color="#1565c0", ha="center",
         rotation=np.rad2deg(t3))
 ax.text(0.175, 0.235, r"$r_5$", fontsize=10, color="#0d47a1", fontweight="bold")
-ax.text(0.618, 0.165, r"Link 4 ($r_4$, Rocker)", fontsize=9.6, color="#2e7d32", ha="left")
+ax.text(0.638, 0.165, r"Link 4 ($r_4$, Rocker)", fontsize=9.6, color="#2e7d32", ha="left")
 
 # Coordinate triad label (X, Y)
 ax.add_patch(FancyArrowPatch((0.68, 0.0), (0.80, 0.0),
                              arrowstyle="-|>", mutation_scale=11, lw=1.4, color="black"))
-ax.add_patch(FancyArrowPatch((-0.0, 0.0), (0.0, 0.43),
+ax.add_patch(FancyArrowPatch((0.0, 0.0), (0.0, 0.43),
                              arrowstyle="-|>", mutation_scale=11, lw=1.4, color="black", alpha=0.35))
 ax.text(0.815, 0.0, "X", fontsize=10.5, fontweight="bold", va="center")
 ax.text(-0.022, 0.43, "Y", fontsize=10.5, fontweight="bold", ha="right")
